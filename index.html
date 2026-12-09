@@ -1,115 +1,204 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Success Onyibe Portfolio</title>
-  <meta name="description" content="Success Onyibe is a first-year Software Engineering student at Miva Open University,Nigeria." />
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Success Onyibe is a 200-level Software Engineering student at Miva Open University building Python APIs and database-backed applications.">
+  <meta name="theme-color" content="#101719">
+  <title>Backend Development Portfolio | Success Onyibe</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="particle-bg" id="particle-container"></div>
-  <header>
-    <nav>
-      <a href="index.html" class="nav-logo">S<span>.</span>O</a>
-      <ul class="nav-links" id="nav-links">
-        <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="planner.html">Planner</a></li>
-        <li><a href="contact.html">Contact</a></li>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="container site-nav" aria-label="Main navigation">
+      <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">SO</span> Success Onyibe</a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
-      <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
     </nav>
   </header>
-
-  <main id="main">
-
-    <section id="hero">
-      <div class="hero-photo">
-        <img src="photo.jpg" alt="Success Onyibe" />
+  <main id="main" class="container">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">200-level Software Engineering Student</p>
+        <h1 id="hero-title">Success Onyibe<span class="accent">.</span></h1>
+        <p class="hero-role">Backend development with Python &amp; SQL</p>
+        <p class="intro">I build REST APIs and database-backed applications. At Festy Agric Services, I develop an inventory system that supports stock and sales workflows across multiple branches.</p>
+        <div class="actions">
+          <a class="button primary" href="#projects">Explore projects <span aria-hidden="true">↗</span></a>
+          <a class="button" href="#contact">Get in touch</a>
+        </div>
       </div>
+      <figure class="portrait">
+        <img src="photo.jpg" alt="Success Onyibe" width="229" height="335" fetchpriority="high">
+        <figcaption>Agbor, Delta State, Nigeria</figcaption>
+      </figure>
+    </section>
 
-      <h1 class="hero-name">
-        <em>Success</em><br />Onyibe.
-      </h1>
-
-      <p class="hero-role">Software Engineering Student</p>
-
-      <p class="hero-bio">
-        A Software Engineering student at Miva Open University, building strong fundamentals one project at a time. 
-        Open to internships, mentorships and collaborative learning.
-      </p>
-
-    <div class="hero-cta-wrap">
-  <a href="contact.html" class="btn btn-primary">Send A Message. Happy to hear from you</a>
-</div>
-
-      <div class="hero-actions">
-        <a href="projects.html" class="btn btn-primary">My Projects</a>
-      </div>
-
-      <div class="hero-stats">
-        <div class="stat-item">
-          <span class="stat-number">100L</span>
-          <span class="stat-label">Current Level</span>
+    <section class="section" id="projects" aria-labelledby="backend-title">
+      <div class="section-heading"><h2 id="backend-title">Selected projects</h2></div>
+      <article class="card inventory-feature">
+        <p class="eyebrow">Festy Agric Services</p>
+        <h3>Inventory Management System</h3>
+        <p>When stock moves between branches, staff need to distinguish units still in transit from units available for sale. I built a web application that tracks that handoff alongside stock receiving, sales, returns, and customer credit.</p>
+        <ul class="tags" aria-label="Technologies"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>JavaScript</li></ul>
+        <dl class="case-details">
+          <div>
+            <dt>What I developed</dt>
+            <dd>I built REST endpoints for inventory and sales, implemented role-based access, and added barcode scanning and offline support for staff.</dd>
+          </div>
+          <div>
+            <dt>Database structure</dt>
+            <dd>PostgreSQL connects a shared product catalogue to branch-level balances and a stock movement history. Receipts, transfers, sales, and customer repayments record the transactions behind those balances.</dd>
+          </div>
+          <div>
+            <dt>Authentication and permissions</dt>
+            <dd>Passwords are salted and hashed with scrypt. FastAPI checks expiring bearer sessions and branch access on the server. Salespersons are limited to their assigned branch. Managers and admins can work across branches.</dd>
+          </div>
+          <div>
+            <dt>Handling retries and stock transfers</dt>
+            <dd>If a connection drops during checkout, a retry reuses the original request key so it cannot create a duplicate transaction. Dispatch deducts stock from the sending branch, and delivery confirmation makes it available at the receiving branch.</dd>
+          </div>
+        </dl>
+        <div class="inventory-screenshots">
+          <figure>
+            <a href="inventory-sales.png"><img src="inventory-sales.png" width="1440" height="650" loading="lazy" alt="Desktop sales screen with barcode search and a checkout basket"></a>
+            <figcaption>Desktop point of sale</figcaption>
+          </figure>
+          <figure>
+            <a href="inventory-mobile.png"><img src="inventory-mobile.png" width="390" height="740" loading="lazy" alt="Mobile inventory screen with branch filters and stock counts"></a>
+            <figcaption>Mobile inventory view</figcaption>
+          </figure>
         </div>
-        <div class="stat-item">
-          <span class="stat-number">2026</span>
-          <span class="stat-label">Enrolled</span>
+        <div class="actions project-links">
+          <a class="button primary" href="https://github.com/SuccessOnyibe/Business_inventory_mangament_system">Inventory source code</a>
+          <a class="text-link" href="https://github.com/SuccessOnyibe/Business_inventory_mangament_system/blob/main/docs/RELEASE_STATUS.md">Release notes and testing</a>
         </div>
-        <div class="stat-item">
-          <span class="stat-number">Delta State</span>
-          <span class="stat-label">Origin</span>
-        </div>
+        <p class="demo-status">Locally tested release candidate. No public live demo is available.</p>
+      </article>
+      <div class="grid additional-projects">
+        <article class="card project-card">
+          <p class="eyebrow">Bincom internship assessment</p>
+          <h3>Election Results Application</h3>
+          <p>A Flask application for exploring 2011 Delta State election data. It displays polling unit results, aggregates party totals by local government area, and records new polling unit results.</p>
+          <ul class="tags" aria-label="Technologies"><li>Python</li><li>Flask</li><li>MySQL</li></ul>
+          <div class="actions project-links"><a class="text-link" href="https://github.com/SuccessOnyibe/bincom-election-app">Election app source code</a></div>
+          <p class="demo-status">No public live demo is available.</p>
+        </article>
+        <article class="card project-card">
+          <p class="eyebrow">Personal project</p>
+          <h3>Portfolio &amp; Academic Planner</h3>
+          <p>This responsive portfolio includes a task planner where you can set priorities, track completion, and save tasks in your browser.</p>
+          <ul class="tags" aria-label="Technologies"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          <div class="actions project-links"><a class="text-link" href="planner.html">Try the planner <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://github.com/SuccessOnyibe/Student-Portfolio-and-Management-Website">Portfolio source code</a></div>
+          <details class="project-video">
+            <summary>Watch the coursework video</summary>
+            <video controls playsinline preload="none" aria-label="Coursework video">
+              <source src="video.mp4" type="video/mp4">
+              <a href="video.mp4">Open the coursework video</a>
+            </video>
+          </details>
+        </article>
       </div>
     </section>
 
-    <section class="section">
-      <div class="container">
-        <span class="section-label">Welcome</span>
-        <h2 class="section-title">Lovely to meet you.</h2>
-        <div class="divider"></div>
-        <p class="section-sub">
-          This is my personal academic portfolio, a record of what I'm learning,
-          building, and working on as a student.
-        </p>
-
-        <div class="grid-3">
-          <a href="about.html" class="card" style="text-decoration:none; color:inherit;">
-            <h3 style="font-family:var(--font-display); font-size:1.1rem; color:var(--offwhite); margin-bottom:0.5rem;">About Me</h3>
-            <p style="font-size:0.88rem; color:var(--slate);">My background, goals, and interests outside of code.</p>
-          </a>
-
-          <a href="projects.html" class="card" style="text-decoration:none; color:inherit;">
-            <h3 style="font-family:var(--font-display); font-size:1.1rem; color:var(--offwhite); margin-bottom:0.5rem;">Projects</h3>
-            <p style="font-size:0.88rem; color:var(--slate);">Assignments, experiments, and side projects.</p>
-          </a>
-
-          <a href="planner.html" class="card" style="text-decoration:none; color:inherit;">
-            <h3 style="font-family:var(--font-display); font-size:1.1rem; color:var(--offwhite); margin-bottom:0.5rem;">Planner</h3>
-            <p style="font-size:0.88rem; color:var(--slate);">My academic task manager. Add tasks and track progress.</p>
-          </a>
-
-          <a href="contact.html" class="card" style="text-decoration:none; color:inherit;">
-            <h3 style="font-family:var(--font-display); font-size:1.1rem; color:var(--offwhite); margin-bottom:0.5rem;">Contact</h3>
-            <p style="font-size:0.88rem; color:var(--slate);">Contact Me</p>
-          </a>
-        </div>    
+    <section class="section" id="about" aria-labelledby="work-title">
+      <div class="section-heading"><h2 id="work-title">About</h2></div>
+      <p class="intro">I am a 200-level Software Engineering student at Miva Open University. My work at Festy Agric Services focuses on backend services for day-to-day business operations.</p>
+      <article class="card">
+        <p class="eyebrow">Festy Agric Services</p>
+        <h3>Software Developer &amp; Operations Associate</h3>
+        <ul class="detail-list">
+          <li>Develop and maintain a multi-branch inventory system using Python, FastAPI, and PostgreSQL.</li>
+          <li>Translate business workflows into software requirements for stock transfers, sales tracking, and role-based access.</li>
+          <li>Test and troubleshoot inventory workflows, including barcode scanning and offline functionality.</li>
+        </ul>
+      </article>
+    </section>
+    <section class="section" aria-labelledby="skills-title">
+      <div class="section-heading"><h2 id="skills-title">Technical skills</h2></div>
+      <div class="grid">
+        <article class="card">
+          <h3>Backend &amp; databases</h3>
+          <p>REST API development, relational database design, CRUD operations, and debugging.</p>
+          <ul class="tags" aria-label="Technologies"><li>Python</li><li>FastAPI</li><li>Flask</li><li>SQL</li><li>PostgreSQL</li><li>SQLite</li><li>MySQL</li></ul>
+        </article>
+        <article class="card">
+          <h3>Web &amp; development tools</h3>
+          <p>Responsive web design, version control, API testing, and deployment workflows.</p>
+          <ul class="tags" aria-label="Technologies"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Bootstrap</li><li>Git</li><li>GitHub</li><li>Postman</li><li>Render</li><li>Neon</li></ul>
+        </article>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="education-title">
+      <div class="section-heading"><h2 id="education-title">Education &amp; certifications</h2></div>
+      <div class="grid">
+        <article class="card">
+          <p class="eyebrow">Miva Open University</p>
+          <h3>BSc Software Engineering</h3>
+          <p>200 level, in progress. Coursework includes Programming, Software Requirements, and Systems Analysis and Design.</p>
+        </article>
+        <article class="card">
+          <p class="eyebrow">Meta · Coursera</p>
+          <h3>Certifications</h3>
+          <ul class="detail-list">
+            <li>Introduction to Front-End Development</li>
+            <li>Version Control</li>
+          </ul>
+        </article>
       </div>
     </section>
 
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="section-heading"><h2 id="contact-title">Get in touch</h2></div>
+      <p class="intro">I&rsquo;m open to software engineering internships, especially opportunities to work on backend services and data-driven applications.</p>
+      <div class="grid contact-grid">
+        <section class="card">
+          <h3>Contact details</h3>
+          <dl class="contact-details">
+            <dt>Email</dt>
+            <dd><a href="mailto:successonyibe253@gmail.com">successonyibe253@gmail.com</a></dd>
+            <dt>LinkedIn</dt>
+            <dd><a href="https://www.linkedin.com/in/success-onyibe">linkedin.com/in/success-onyibe</a></dd>
+            <dt>GitHub</dt>
+            <dd><a href="https://github.com/SuccessOnyibe">@SuccessOnyibe</a></dd>
+            <dt>Location</dt>
+            <dd>Agbor, Delta State, Nigeria</dd>
+          </dl>
+        </section>
+        <section class="card">
+          <h3>Send a message</h3>
+          <form class="contact-form" action="https://api.web3forms.com/submit" method="post">
+            <input type="hidden" name="access_key" value="047a9a54-efbd-4334-bc93-ecc7ba19403d">
+            <input type="hidden" name="subject" value="New portfolio inquiry">
+            <label for="name">Full name</label>
+            <input id="name" name="name" autocomplete="name" required>
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+            <button class="button primary" type="submit">Send message</button>
+            <p class="submission-status" id="submission-status" role="status"></p>
+          </form>
+        </section>
+      </div>
+    </section>
   </main>
-
-  <footer>
+  <footer class="site-footer">
     <div class="container footer-inner">
-      <p class="footer-copy">&copy; 2026 Success Onyibe. Built with HTML, CSS and JS.</p>
-      <p class="footer-note">Software Engineering</p>
+      <span>Success Onyibe <span class="footer-location">· Agbor, Nigeria</span></span>
+      <div class="actions">
+        <a href="https://github.com/SuccessOnyibe">GitHub</a>
+        <a href="https://www.linkedin.com/in/success-onyibe">LinkedIn</a>
+        <a href="mailto:successonyibe253@gmail.com">Email</a>
+      </div>
     </div>
   </footer>
-
-  <script src="script.js"></script>
+  <script src="contact-form.js" defer></script>
 </body>
 </html>
