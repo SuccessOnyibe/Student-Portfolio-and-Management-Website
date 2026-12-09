@@ -198,9 +198,6 @@ a:hover { color: var(--accent); }
 .inventory-screenshots figcaption { margin-top: .4rem; color: var(--muted); font-size: .9rem; }
 .additional-projects { margin-top: 1rem; }
 .demo-status { font-size: .9rem; }
-.project-video { margin-top: 1rem; }
-.project-video summary { color: var(--accent); cursor: pointer; }
-.project-video video { display: block; width: 100%; margin-top: .75rem; border-radius: 8px; }
 .submission-status:empty { display: none; }
 .contact-form .submission-status[data-state="success"] { color: var(--accent); }
 .contact-form .submission-status[data-state="error"] { color: #ffc2ba; }
