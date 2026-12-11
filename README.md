@@ -1,6 +1,6 @@
 # Success Onyibe | Backend development portfolio
 
-[Live portfolio](https://successonyibe.github.io/Student-Portfolio-and-Management-Website/)
+[Live portfolio](https://successonyibe.github.io/Portfolio/)
 
 A one-page portfolio focused on my work with Python, REST APIs, and relational databases. It is built with HTML, CSS, and JavaScript and hosted on GitHub Pages.
 
